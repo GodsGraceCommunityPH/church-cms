@@ -74,7 +74,7 @@ test("the staff order amendment client validates the remaining lines before savi
 
 test("the staff removal migration allows a subset of existing products but never additional product lines", async () => {
   const migration = await readSource(
-    "../../../supabase/migrations/20261209060000_project_ilaw_staff_order_line_removal.sql",
+    "../../../supabase/migrations/20261209062200_project_ilaw_staff_order_line_removal.sql",
   );
 
   assert.match(migration, /project_ilaw\.orders\.amend_items/);
@@ -82,5 +82,5 @@ test("the staff removal migration allows a subset of existing products but never
   assert.match(migration, /submitted\.line_count > current_lines\.line_count/);
   assert.match(migration, /Project Ilaw order staff cannot add or change existing products/);
   assert.doesNotMatch(migration, /cannot add or remove order lines/);
-  assert.match(migration, /At least one order item is required/);
+  assert.match(migration, /project_ilaw_validated_items/);
 });
