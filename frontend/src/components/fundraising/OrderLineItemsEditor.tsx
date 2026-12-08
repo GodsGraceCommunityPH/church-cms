@@ -56,16 +56,20 @@ export default function OrderLineItemsEditor({
               <div className="order-line-item order-cart-item" key={item.key}>
                 <div className="order-line-item-heading">
                   <span>Item {index + 1}</span>
-                  {!restricted && (
-                    <button
-                      type="button"
-                      className="order-line-remove"
-                      onClick={() => onChange(items.filter((line) => line.key !== item.key))}
-                      disabled={disabled || items.length <= 1}
-                    >
-                      Remove
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    className="order-line-remove"
+                    onClick={() => onChange(items.filter((line) => line.key !== item.key))}
+                    disabled={disabled || items.length <= 1}
+                    aria-label={`Remove item ${index + 1}`}
+                    title={
+                      items.length <= 1
+                        ? "At least one item is required"
+                        : `Remove item ${index + 1}`
+                    }
+                  >
+                    Remove item
+                  </button>
                 </div>
                 <div className="order-cart-item-details">
                   {!restricted && (
